@@ -6,7 +6,7 @@
   <h1>同济大学通用课程报告 LaTeX 模板</h1>
   <p>一个面向同济大学各学院、各学科的现代化、易配置、非官方课程报告模板</p>
   <p>
-    <a href="https://github.com/LostSirius/tongji-course-report-latex/releases/tag/v2.1.0"><img src="https://img.shields.io/badge/version-2.1.0-0b5cad" alt="Version 2.1.0"></a>
+    <a href="https://github.com/LostSirius/tongji-course-report-latex/blob/main/docs/CHANGELOG.md"><img src="https://img.shields.io/badge/source-2.1.0-0b5cad" alt="Source version 2.1.0"></a>
     <a href="https://github.com/LostSirius/tongji-course-report-latex/actions/workflows/test.yaml"><img src="https://github.com/LostSirius/tongji-course-report-latex/actions/workflows/test.yaml/badge.svg" alt="Build status"></a>
     <a href="https://github.com/LostSirius/tongji-course-report-latex/actions/workflows/jekyll-gh-pages.yml"><img src="https://github.com/LostSirius/tongji-course-report-latex/actions/workflows/jekyll-gh-pages.yml/badge.svg" alt="Pages status"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-LPPL--1.3c-1468a0" alt="LPPL 1.3c"></a>
@@ -38,7 +38,7 @@
 
 ### 在线使用
 
-本项目暂未发布独立 Overleaf 模板。可以下载当前仓库 ZIP，然后在 Overleaf 中选择“New Project → Upload Project”导入。导入后请确认：
+本项目暂未发布独立 Overleaf 模板。可以下载[当前 main 分支 ZIP](https://github.com/LostSirius/tongji-course-report-latex/archive/refs/heads/main.zip)，然后在 Overleaf 中选择“New Project → Upload Project”导入。导入后请确认：
 
 1. 主文档设为 `main.tex`。
 2. 编译器设为 XeLaTeX 或 LuaLaTeX。
@@ -54,7 +54,7 @@
 
 ## 快速开始
 
-1. 在 `sections/frontcover.tex` 中填写封面：
+在 `sections/frontcover.tex` 中填写封面：
 
 ```tex
 \tongjisetup{
@@ -76,7 +76,7 @@
 
 1. 在 `sections/00_abstract.tex` 中填写摘要与关键词。
 2. 在 `sections/01_intro.tex` 至 `sections/07_conclusion.tex` 中撰写正文。
-3. 在 `bib/note.bib` 中维护参考文献，并按需启用 `main.tex` 中的参考文献配置。
+3. 在 `bib/note.bib` 中维护参考文献。`main.tex` 已默认启用 `biblatex + biber`。
 4. 在 `sections/appendix.tex` 中放置问卷、访谈提纲、推导、数据说明、图版、代码等补充材料。
 
 ## 封面配置

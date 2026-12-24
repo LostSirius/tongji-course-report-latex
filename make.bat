@@ -1,4 +1,5 @@
 @echo off
+setlocal
 
 chcp 65001 >nul
 
@@ -55,7 +56,7 @@ goto :help
     if ERRORLEVEL 1 (
         echo.
         echo Error! Please check the %THESIS%.log for more details...
-        pause
+        exit /b 1
     ) else (
         echo Finished!
     )
@@ -64,12 +65,12 @@ goto :help
 :thesis
     echo Building %THESIS%.pdf with %ENGINE%...
     latexmk %LATEXMK_OPT% %THESIS%.tex
-    goto :EOF
+    exit /b %ERRORLEVEL%
 
 :pvc
     echo Starting preview continuous mode...
     latexmk %LATEXMK_OPT_PVC% %THESIS%
-    goto :EOF
+    exit /b %ERRORLEVEL%
 
 :view
     echo Opening %THESIS%.pdf...
@@ -130,13 +131,15 @@ goto :help
 
 :clean
     echo Cleaning auxiliary files...
-    latexmk -c -bibtex -silent %THESIS%.tex 2>nul
+    latexmk -c -bibtex -silent %THESIS%.tex
+    if errorlevel 1 exit /b %ERRORLEVEL%
     echo Clean complete.
     goto :EOF
 
 :cleanall
     echo Cleaning all generated files...
-    latexmk -C -bibtex -silent %THESIS%.tex 2>nul
+    latexmk -C -bibtex -silent %THESIS%.tex
+    if errorlevel 1 exit /b %ERRORLEVEL%
     if exist %THESIS%.pdf (
         echo Error: Close '%THESIS%.pdf' and run cleanall again.
         exit /b 1

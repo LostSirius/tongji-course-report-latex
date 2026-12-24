@@ -10,6 +10,10 @@ on:
     branches: [main, master]
     paths:
       - "main.tex"
+      - "bib/**"
+      - ".latexmkrc"
+      - "make.bat"
+      - "Makefile"
       - "sections/**"
       - "style/**"
       - "figures/**"
@@ -23,6 +27,10 @@ on:
     branches: [main, master]
     paths:
       - "main.tex"
+      - "bib/**"
+      - ".latexmkrc"
+      - "make.bat"
+      - "Makefile"
       - "sections/**"
       - "style/**"
       - "figures/**"
@@ -40,6 +48,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+      actions: read
 
     steps:
       - name: Checkout code
@@ -166,7 +175,7 @@ jobs:
           - Centralized metadata through \`\tongjisetup\`
           - Support for both one-sided and two-sided printing
           - Comprehensive formatting for title page, abstract, table of contents, chapters, etc.
-          - Customized citation styles that comply with Chinese GB/T 7714-2015 standard
+          - GB/T 7714 citation styles (the full source example uses gb7714-2025)
           - Support for code listings with syntax highlighting
           - Integration of mathematical formulas, figures, tables, and algorithms
 
@@ -533,16 +542,17 @@ jobs:
           }
           trap cleanup EXIT
 
-          echo "Attempting to download compiled PDFs from latest test workflow run..."
+          echo "Looking for compiled PDFs from the release commit $GITHUB_SHA..."
 
           # Set workflow filename as variable for easy maintenance
           TEST_WORKFLOW="test.yaml"
 
-          # Get the latest successful test workflow run with better error handling and timeout
+          # Never attach previews from a different branch or revision.
+          filters=(--workflow="$TEST_WORKFLOW" --branch="$GITHUB_REF_NAME" --commit="$GITHUB_SHA" --status=success --limit=1 --json databaseId --jq '.[0].databaseId')
           if command -v timeout >/dev/null 2>&1; then
-            WORKFLOW_RUN_ID=$(timeout 60 gh run list --workflow="$TEST_WORKFLOW" --status=success --limit=1 --json databaseId --jq '.[0].databaseId' 2>/dev/null || echo "")
+            WORKFLOW_RUN_ID=$(timeout 60 gh run list "${filters[@]}" || echo "")
           else
-            WORKFLOW_RUN_ID=$(gh run list --workflow="$TEST_WORKFLOW" --status=success --limit=1 --json databaseId --jq '.[0].databaseId' 2>/dev/null || echo "")
+            WORKFLOW_RUN_ID=$(gh run list "${filters[@]}" || echo "")
           fi
 
           if [ -z "$WORKFLOW_RUN_ID" ] || [ "$WORKFLOW_RUN_ID" = "null" ]; then
@@ -696,7 +706,7 @@ jobs:
             - `tongji-course-report-source-v${{ env.PACKAGE_VERSION }}.tar.gz` - Full repository with examples
             - `tongji-course-report-source-v${{ env.PACKAGE_VERSION }}.zip` - Full repository with examples
 
-            **Compiled Examples** (preview final output):
+            **Compiled Examples** (when a matching build is available for this commit):
             - `example-linux-xelatex.pdf` / `example-linux-lualatex.pdf`
             - `example-macos-xelatex.pdf` / `example-macos-lualatex.pdf`
             - `example-windows-xelatex.pdf` / `example-windows-lualatex.pdf`

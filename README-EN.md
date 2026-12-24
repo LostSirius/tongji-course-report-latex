@@ -6,7 +6,7 @@
   <h1>General Tongji University Course Report LaTeX Template</h1>
   <p>A modern, configurable, unofficial report template for every Tongji University discipline</p>
   <p>
-    <a href="https://github.com/LostSirius/tongji-course-report-latex/releases/tag/v2.1.0"><img src="https://img.shields.io/badge/version-2.1.0-0b5cad" alt="Version 2.1.0"></a>
+    <a href="https://github.com/LostSirius/tongji-course-report-latex/blob/main/docs/CHANGELOG.md"><img src="https://img.shields.io/badge/source-2.1.0-0b5cad" alt="Source version 2.1.0"></a>
     <a href="https://github.com/LostSirius/tongji-course-report-latex/actions/workflows/test.yaml"><img src="https://github.com/LostSirius/tongji-course-report-latex/actions/workflows/test.yaml/badge.svg" alt="Build status"></a>
     <a href="https://github.com/LostSirius/tongji-course-report-latex/actions/workflows/jekyll-gh-pages.yml"><img src="https://github.com/LostSirius/tongji-course-report-latex/actions/workflows/jekyll-gh-pages.yml/badge.svg" alt="Pages status"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-LPPL--1.3c-1468a0" alt="LPPL 1.3c"></a>
@@ -36,7 +36,7 @@ Suitable for course papers, major assignments, laboratory reports, design projec
 
 ## Ways to Use
 
-- **Overleaf:** download the repository as a ZIP, upload it as a new project, set `main.tex` as the main document, and select XeLaTeX or LuaLaTeX.
+- **Overleaf:** download the [current main branch ZIP](https://github.com/LostSirius/tongji-course-report-latex/archive/refs/heads/main.zip), upload it as a new project, set `main.tex` as the main document, and select XeLaTeX or LuaLaTeX.
 - **Local:** install TeX Live 2025+ or a corresponding MacTeX/MiKTeX release, then open the complete project root.
 - **GitHub Actions:** push the project to GitHub to run the included three-platform, two-engine build matrix and download the generated PDF Artifact.
 
@@ -66,7 +66,7 @@ Then:
 
 1. Write the abstract and keywords in `sections/00_abstract.tex`.
 2. Fill `sections/01_intro.tex` through `sections/07_conclusion.tex`.
-3. Add references to `bib/note.bib` and enable one bibliography workflow in `main.tex`.
+3. Add references to `bib/note.bib`. The default workflow in `main.tex` uses `biblatex + biber`.
 4. Put supplementary material in `sections/appendix.tex`.
 
 Supported metadata keys include `report-type`, `title`, `subtitle`, `title-en`, `subtitle-en`, `school`, `department`, `major`, `course`, `semester`, `class`, `student-id`, `author`, `instructor`, `date`, and `logo-path`. Legacy commands from version 1.x remain available.

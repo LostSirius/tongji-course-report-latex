@@ -11,6 +11,9 @@ on:
 
 name: Build
 
+permissions:
+  contents: read
+
 # Limit concurrency to prevent resource conflicts
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -180,6 +183,7 @@ jobs:
       - name: Compile LaTeX document
         run: |
           .\make.bat thesis -${{ matrix.compiler }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Move-Item main.pdf windows-${{ matrix.compiler }}.pdf
 
       - name: Check compile
