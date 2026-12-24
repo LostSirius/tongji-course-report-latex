@@ -197,6 +197,12 @@ jobs:
              - For MiKTeX on Windows: \`%USERPROFILE%\texmf\tex\latex\tongjithesis\`
              - For MacTeX: \`~/Library/texmf/tex/latex/tongjithesis/\`
 
+          ## Try the included example
+
+          1. If the class is not installed, copy both \`tongjithesis.cls\` and \`tongjithesis.cfg\` into \`example/\`. Keep \`example/figures/tongji.pdf\` in place.
+          2. From the \`example/\` directory, run \`latexmk -xelatex example.tex\`.
+          3. Open \`example.pdf\`. The cover should occupy the first page, with the abstract starting on page two.
+
           ## Basic Usage
 
           \`\`\`latex
@@ -217,7 +223,10 @@ jobs:
           \begin{document}
 
           % Generate cover
+          \hypersetup{pageanchor=false}
           \MakeCover
+          \clearpage
+          \hypersetup{pageanchor=true}
 
           % Abstract
           \pagestyle{firststyle}
@@ -307,7 +316,10 @@ jobs:
           \begin{document}
 
           % Generate cover
+          \hypersetup{pageanchor=false}
           \MakeCover
+          \clearpage
+          \hypersetup{pageanchor=true}
 
           % Abstract pages
           \pagestyle{firststyle}
@@ -366,6 +378,13 @@ jobs:
           for file in "${required_files[@]}"; do
             if [ ! -f "$file" ]; then
               echo "Error: Required file $file was not generated"
+              exit 1
+            fi
+          done
+          # A missing page break puts the abstract at the bottom of the cover.
+          for sample in ctan/tongjithesis/{README.md,example/example.tex}; do
+            if ! grep -A1 -Fx '\MakeCover' "$sample" | grep -Fxq '\clearpage'; then
+              echo "Missing page break after the cover in $sample"
               exit 1
             fi
           done

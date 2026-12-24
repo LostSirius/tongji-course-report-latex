@@ -36,8 +36,11 @@
 
 \begin{document}
 
+% 封面不参与页码链接，避免与正文第 1 页共用同一个目标。
+\hypersetup{pageanchor=false}
 \input{sections/frontcover.tex}
 \clearpage
+\hypersetup{pageanchor=true}
 
 \pagestyle{firststyle}
 \input{sections/00_abstract.tex}
