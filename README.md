@@ -4,23 +4,31 @@
     <img src="figures/tongji-latex-readme-banner.png" width="900" alt="融合桥梁、书本与 LaTeX 标识的项目横幅">
   </a>
   <h1>同济大学通用课程报告 LaTeX 模板</h1>
-  <p>一个面向同济大学各学院、各学科的现代化、易配置、非官方课程报告模板</p>
+  <p>同济大学非官方模板，适用于课程论文、实验报告、课程设计与调研报告。</p>
   <p>
     <a href="https://github.com/LostSirius/tongji-course-report-latex/blob/main/docs/CHANGELOG.md"><img src="https://img.shields.io/badge/source-2.1.0-0b5cad" alt="Source version 2.1.0"></a>
     <a href="https://github.com/LostSirius/tongji-course-report-latex/actions/workflows/test.yaml"><img src="https://github.com/LostSirius/tongji-course-report-latex/actions/workflows/test.yaml/badge.svg" alt="Build status"></a>
-    <a href="https://github.com/LostSirius/tongji-course-report-latex/actions/workflows/jekyll-gh-pages.yml"><img src="https://github.com/LostSirius/tongji-course-report-latex/actions/workflows/jekyll-gh-pages.yml/badge.svg" alt="Pages status"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-LPPL--1.3c-1468a0" alt="LPPL 1.3c"></a>
     <img src="https://img.shields.io/badge/engine-XeLaTeX%20%7C%20LuaLaTeX-008bce" alt="XeLaTeX and LuaLaTeX">
-    <img src="https://img.shields.io/badge/maintainer-LostSirius-00a6c8" alt="Maintainer LostSirius">
   </p>
-  <p><strong>中文</strong> | <a href="README-EN.md">English</a></p>
-  <p><a href="https://lostsirius.github.io/tongji-course-report-latex/">项目主页</a> · <a href="https://github.com/LostSirius/tongji-course-report-latex/releases">版本下载</a></p>
+  <p><strong><a href="https://github.com/LostSirius/tongji-course-report-latex/archive/refs/heads/main.zip">下载当前源码 ZIP</a></strong> · <a href="https://github.com/LostSirius/tongji-course-report-latex/releases">已发布版本</a> · <a href="https://lostsirius.github.io/tongji-course-report-latex/">项目主页</a> · <a href="README-EN.md">English</a></p>
 </div>
 
-可用于课程论文、大作业、实验报告、课程设计、调研报告、读书报告、实习报告和田野调查报告等场景。模板不绑定具体学院或学科，封面、报告类型和正文结构均可配置。默认示例不含真实姓名、学号或其他个人信息。
+## 快速开始
+
+1. **保留完整目录。** 将源码 ZIP 上传到 Overleaf，或解压后在本地打开项目根目录。主文件是 [`main.tex`](main.tex)。
+2. **编译默认示例。** Overleaf 选择 XeLaTeX。本地安装 TeX Live 后，在项目根目录执行 `latexmk -xelatex main.tex`。打开 `main.pdf`，确认目录有页码、参考文献有条目、正文引用没有 `??`。
+3. **换成自己的内容。** 先改[封面信息](sections/frontcover.tex)和[摘要](sections/00_abstract.tex)，再从[第一节](sections/01_intro.tex)开始写。课程要求较短时，可在 `main.tex` 中删减相应的 `\input` 行。
+
+| 封面 | 流程图与公式 | 三线表与并排子图 |
+| :---: | :---: | :---: |
+| [![报告封面与可填写字段](figures/preview-cover.png)](figures/preview-cover.png) | [![研究方法和公式编号](figures/preview-method.png)](figures/preview-method.png) | [![分组表头、结果表和柱状图](figures/preview-results.png)](figures/preview-results.png) |
+| [封面源码](sections/frontcover.tex) | [方法源码](sections/03_model.tex) | [结果源码](sections/05_results.tex) |
+
+点击样张可放大查看。以上页面由默认示例使用 XeLaTeX 编译，姓名、学号和评分均为示例内容。
 
 > [!IMPORTANT]
-> 本项目不是同济大学官方模板，也不代表任何学院的强制格式。提交前请以任课教师、课程大纲和所在学院的最新要求为准。
+> 提交前请以任课教师、课程大纲和所在学院的最新要求为准。填写个人信息后，请勿将作业或编译产物推送到公开仓库。
 
 ## 主要特性
 
@@ -52,7 +60,7 @@
 
 仓库内置 Linux、macOS、Windows 三平台以及 XeLaTeX、LuaLaTeX 双引擎测试。将项目推送到 GitHub 后，Actions 会自动编译并上传 PDF Artifact。首次使用时需要在仓库设置中允许 GitHub Actions 运行。
 
-## 快速开始
+## 填写示例
 
 在 `sections/frontcover.tex` 中填写封面：
 
@@ -74,10 +82,10 @@
 }
 ```
 
-1. 在 `sections/00_abstract.tex` 中填写摘要与关键词。
-2. 在 `sections/01_intro.tex` 至 `sections/07_conclusion.tex` 中撰写正文。
-3. 在 `bib/note.bib` 中维护参考文献。`main.tex` 已默认启用 `biblatex + biber`。
-4. 在 `sections/appendix.tex` 中放置问卷、访谈提纲、推导、数据说明、图版、代码等补充材料。
+1. 在 [`sections/00_abstract.tex`](sections/00_abstract.tex) 中填写摘要与关键词。
+2. 在 [`sections/01_intro.tex`](sections/01_intro.tex) 至 [`sections/07_conclusion.tex`](sections/07_conclusion.tex) 中撰写正文。
+3. 在 [`bib/note.bib`](bib/note.bib) 中维护参考文献。`main.tex` 已默认启用 `biblatex + biber`。
+4. 在 [`sections/appendix.tex`](sections/appendix.tex) 中放置问卷、访谈提纲、推导、数据说明、图版、代码等补充材料。
 
 ## 封面配置
 

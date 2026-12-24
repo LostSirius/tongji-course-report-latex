@@ -4,23 +4,31 @@
     <img src="figures/tongji-latex-readme-banner.png" width="900" alt="Project banner combining a bridge, an open book, and the LaTeX wordmark">
   </a>
   <h1>General Tongji University Course Report LaTeX Template</h1>
-  <p>A modern, configurable, unofficial report template for every Tongji University discipline</p>
+  <p>An unofficial Tongji University template for course papers, lab reports, design projects and fieldwork.</p>
   <p>
     <a href="https://github.com/LostSirius/tongji-course-report-latex/blob/main/docs/CHANGELOG.md"><img src="https://img.shields.io/badge/source-2.1.0-0b5cad" alt="Source version 2.1.0"></a>
     <a href="https://github.com/LostSirius/tongji-course-report-latex/actions/workflows/test.yaml"><img src="https://github.com/LostSirius/tongji-course-report-latex/actions/workflows/test.yaml/badge.svg" alt="Build status"></a>
-    <a href="https://github.com/LostSirius/tongji-course-report-latex/actions/workflows/jekyll-gh-pages.yml"><img src="https://github.com/LostSirius/tongji-course-report-latex/actions/workflows/jekyll-gh-pages.yml/badge.svg" alt="Pages status"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-LPPL--1.3c-1468a0" alt="LPPL 1.3c"></a>
     <img src="https://img.shields.io/badge/engine-XeLaTeX%20%7C%20LuaLaTeX-008bce" alt="XeLaTeX and LuaLaTeX">
-    <img src="https://img.shields.io/badge/maintainer-LostSirius-00a6c8" alt="Maintainer LostSirius">
   </p>
-  <p><a href="README.md">中文</a> | <strong>English</strong></p>
-  <p><a href="https://lostsirius.github.io/tongji-course-report-latex/">Project site</a> · <a href="https://github.com/LostSirius/tongji-course-report-latex/releases">Releases</a></p>
+  <p><strong><a href="https://github.com/LostSirius/tongji-course-report-latex/archive/refs/heads/main.zip">Download source ZIP</a></strong> · <a href="https://github.com/LostSirius/tongji-course-report-latex/releases">Releases</a> · <a href="https://lostsirius.github.io/tongji-course-report-latex/">Project site</a> · <a href="README.md">中文</a></p>
 </div>
 
-Suitable for course papers, major assignments, laboratory reports, design projects, surveys, reading reports, internships, and fieldwork. The school, department, major, report type, and document structure are configurable. The example contains no real student name, ID, or other personal data.
+## Quick Start
+
+1. **Keep the project together.** Upload the source ZIP to Overleaf or extract it locally. Use [`main.tex`](main.tex) as the main document.
+2. **Build the example first.** Choose XeLaTeX in Overleaf. With TeX Live installed locally, run `latexmk -xelatex main.tex` from the project root. Open `main.pdf` and check the table of contents, bibliography and cross-references for missing entries or `??` markers.
+3. **Write your report.** Edit the [cover](sections/frontcover.tex) and [abstract](sections/00_abstract.tex), then start with the [introduction](sections/01_intro.tex). For shorter reports, remove the corresponding `\input` lines in `main.tex`.
+
+| Cover | Flowchart and equations | Table and subfigures |
+| :---: | :---: | :---: |
+| [![Cover and course details](figures/preview-cover.png)](figures/preview-cover.png) | [![Methods and numbered equation](figures/preview-method.png)](figures/preview-method.png) | [![Grouped table and bar chart](figures/preview-results.png)](figures/preview-results.png) |
+| [Cover source](sections/frontcover.tex) | [Methods source](sections/03_model.tex) | [Results source](sections/05_results.tex) |
+
+Select a page to enlarge it. XeLaTeX generated these previews from the sample report. All student details and scores are placeholders.
 
 > [!IMPORTANT]
-> This is not an official Tongji University template and does not define mandatory formatting for any school. Always follow the latest requirements from your instructor and school.
+> Follow your instructor's and school's requirements. Once you add personal information, keep your report and build artifacts out of public repositories.
 
 ## Features
 
@@ -40,7 +48,7 @@ Suitable for course papers, major assignments, laboratory reports, design projec
 - **Local:** install TeX Live 2025+ or a corresponding MacTeX/MiKTeX release, then open the complete project root.
 - **GitHub Actions:** push the project to GitHub to run the included three-platform, two-engine build matrix and download the generated PDF Artifact.
 
-## Quick Start
+## Example Configuration
 
 Edit `sections/frontcover.tex`:
 
@@ -64,10 +72,10 @@ Edit `sections/frontcover.tex`:
 
 Then:
 
-1. Write the abstract and keywords in `sections/00_abstract.tex`.
-2. Fill `sections/01_intro.tex` through `sections/07_conclusion.tex`.
-3. Add references to `bib/note.bib`. The default workflow in `main.tex` uses `biblatex + biber`.
-4. Put supplementary material in `sections/appendix.tex`.
+1. Write the abstract and keywords in [`sections/00_abstract.tex`](sections/00_abstract.tex).
+2. Fill [`sections/01_intro.tex`](sections/01_intro.tex) through [`sections/07_conclusion.tex`](sections/07_conclusion.tex).
+3. Add references to [`bib/note.bib`](bib/note.bib). The default workflow in `main.tex` uses `biblatex + biber`.
+4. Put supplementary material in [`sections/appendix.tex`](sections/appendix.tex).
 
 Supported metadata keys include `report-type`, `title`, `subtitle`, `title-en`, `subtitle-en`, `school`, `department`, `major`, `course`, `semester`, `class`, `student-id`, `author`, `instructor`, `date`, and `logo-path`. Legacy commands from version 1.x remain available.
 

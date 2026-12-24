@@ -8,6 +8,12 @@ on:
       - main
       - master
   workflow_dispatch:
+    inputs:
+      macos_runner:
+        description: macOS runner for both TeX engines
+        type: choice
+        options: [macos-15-intel, macos-latest]
+        default: macos-15-intel
 
 name: Build
 
@@ -16,7 +22,7 @@ permissions:
 
 # Limit concurrency to prevent resource conflicts
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.macos_runner || 'macos-15-intel' }}
   cancel-in-progress: true
 
 env:
@@ -130,7 +136,8 @@ jobs:
           retention-days: 30
 
   build-macos:
-    runs-on: macos-latest
+    # GitHub's ARM pool can leave jobs unassigned. Apple Silicon remains selectable.
+    runs-on: ${{ inputs.macos_runner || 'macos-15-intel' }}
     timeout-minutes: 45
     strategy:
       matrix:
@@ -232,8 +239,15 @@ jobs:
 
       - name: List downloaded files
         run: |
-          echo "Downloaded PDF files:"
-          ls -la *.pdf
+          for os in linux macos windows; do
+            for engine in xelatex lualatex; do
+              pdf="$os-$engine.pdf"
+              test -s "$pdf" && test "$(head -c 5 "$pdf")" = '%PDF-' || {
+                echo "::error::Missing or invalid build artifact: $pdf"
+                exit 1
+              }
+            done
+          done
 
       - name: Upload consolidated PDFs
         uses: actions/upload-artifact@v4

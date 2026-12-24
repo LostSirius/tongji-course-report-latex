@@ -55,6 +55,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           fetch-depth: 0  # Fetch full history for proper tag checking
+          persist-credentials: false
 
       - name: Install required tools
         run: |
@@ -393,80 +394,11 @@ jobs:
           echo "Package version: ${PACKAGE_VERSION}"
           echo "Package author: ${PACKAGE_AUTHOR}"
 
-      - name: Create source code archive
+      - name: Export tracked sources at this commit
         run: |
-          # Create source archive with complete repository (excluding build artifacts and .git)
-          # Note: Keep figures/tongji.pdf as it's required for template compilation
-          # Create archives in parent directory to avoid circular dependency
-          tar -czf "../tongji-course-report-source-v${PACKAGE_VERSION}.tar.gz" \
-            --exclude='.git' \
-            --exclude='main.pdf' \
-            --exclude='*.aux' \
-            --exclude='*.log' \
-            --exclude='*.out' \
-            --exclude='*.toc' \
-            --exclude='*.bbl' \
-            --exclude='*.bcf' \
-            --exclude='*.blg' \
-            --exclude='*.fls' \
-            --exclude='*.fdb_latexmk' \
-            --exclude='*.run.xml' \
-            --exclude='*.synctex.gz' \
-            --exclude='*.xdv' \
-            --exclude='_minted*' \
-            --exclude='*.pyg' \
-            --exclude='ctan/' \
-            --exclude='_out/' \
-            . || {
-            echo "Error: Failed to create source tar.gz archive"
-            exit 1
-          }
-
-          cd .. || {
-            echo "Error: Failed to change to parent directory for zip creation"
-            exit 1
-          }
-
-          zip -r "tongji-course-report-source-v${PACKAGE_VERSION}.zip" "$(basename "$GITHUB_WORKSPACE")" \
-            -x "$(basename "$GITHUB_WORKSPACE")/.git/*" \
-            -x "$(basename "$GITHUB_WORKSPACE")/main.pdf" \
-            -x "$(basename "$GITHUB_WORKSPACE")/*.aux" \
-            -x "$(basename "$GITHUB_WORKSPACE")/*.log" \
-            -x "$(basename "$GITHUB_WORKSPACE")/*.out" \
-            -x "$(basename "$GITHUB_WORKSPACE")/*.toc" \
-            -x "$(basename "$GITHUB_WORKSPACE")/*.bbl" \
-            -x "$(basename "$GITHUB_WORKSPACE")/*.bcf" \
-            -x "$(basename "$GITHUB_WORKSPACE")/*.blg" \
-            -x "$(basename "$GITHUB_WORKSPACE")/*.fls" \
-            -x "$(basename "$GITHUB_WORKSPACE")/*.fdb_latexmk" \
-            -x "$(basename "$GITHUB_WORKSPACE")/*.run.xml" \
-            -x "$(basename "$GITHUB_WORKSPACE")/*.synctex.gz" \
-            -x "$(basename "$GITHUB_WORKSPACE")/*.xdv" \
-            -x "$(basename "$GITHUB_WORKSPACE")/_minted*/*" \
-            -x "$(basename "$GITHUB_WORKSPACE")/*.pyg" \
-            -x "$(basename "$GITHUB_WORKSPACE")/ctan/*" \
-            -x "$(basename "$GITHUB_WORKSPACE")/_out/*" || {
-            echo "Error: Failed to create source zip archive"
-            exit 1
-          }
-
-          cd "$GITHUB_WORKSPACE" || {
-            echo "Error: Failed to return to workspace directory"
-            exit 1
-          }
-
-          # Move archives back to workspace
-          mv "../tongji-course-report-source-v${PACKAGE_VERSION}.tar.gz" . || {
-            echo "Error: Failed to move tar.gz archive back"
-            exit 1
-          }
-          mv "../tongji-course-report-source-v${PACKAGE_VERSION}.zip" . || {
-            echo "Error: Failed to move zip archive back"
-            exit 1
-          }
-
-          echo "Source code archives created:"
-          ls -la tongji-course-report-source-*.tar.gz tongji-course-report-source-*.zip
+          archive="tongji-course-report-source-v${PACKAGE_VERSION}"
+          git archive --format=tar.gz --output="$archive.tar.gz" HEAD
+          git archive --format=zip --prefix="tongji-course-report-latex/" --output="$archive.zip" HEAD
 
       - name: Create CTAN package archive
         run: |
@@ -482,42 +414,27 @@ jobs:
           echo "CTAN package archives created:"
           ls -la *.tar.gz *.zip
 
-      - name: Validate created archives
+      - name: Check both source archives and CTAN packages
         run: |
-          echo "🔍 Validating created archives..."
-
-          # Validate CTAN archives
-          cd ctan || {
-            echo "Error: Failed to change to ctan directory"
-            exit 1
-          }
-          echo "📦 Checking CTAN tar.gz archive:"
-          tar -tzf "tongjithesis-ctan-v${PACKAGE_VERSION}.tar.gz" | head -10
-
-          echo "📦 Checking CTAN zip archive:"
-          unzip -l "tongjithesis-ctan-v${PACKAGE_VERSION}.zip" | head -15
-
-          cd .. || {
-            echo "Error: Failed to change back to parent directory"
-            exit 1
-          }
-
-          # Validate source archives
-          echo "📂 Checking source tar.gz archive:"
-          tar -tzf "tongji-course-report-source-v${PACKAGE_VERSION}.tar.gz" | grep -E "(main\.tex|style/|figures/tongji\.pdf|README\.md)" || echo "⚠️  Expected files not found in source archive"
-
-          echo "📂 Checking source zip archive:"
-          unzip -l "tongji-course-report-source-v${PACKAGE_VERSION}.zip" | grep -E "(main\.tex|style/|figures/tongji\.pdf|README\.md)" || echo "⚠️  Expected files not found in source archive"
-
-          # Validate source archive excludes build artifacts
-          echo "🚫 Checking source archives exclude build artifacts:"
-          if tar -tzf "tongji-course-report-source-v${PACKAGE_VERSION}.tar.gz" | grep -E "\.(aux|log|out|toc|bbl)$"; then
-            echo "⚠️  Warning: Build artifacts found in source archive"
-          else
-            echo "✅ No build artifacts found in source archive"
-          fi
-
-          echo "✅ Archive validation completed"
+          source="tongji-course-report-source-v${PACKAGE_VERSION}"
+          ctan="ctan/tongjithesis-ctan-v${PACKAGE_VERSION}"
+          for archive in "$source" "$ctan"; do
+            unzip -tq "$archive.zip"
+            tar -tzf "$archive.tar.gz" > "$RUNNER_TEMP/$(basename "$archive").list"
+          done
+          # The two exports must match each other. Normalize line endings (make.bat)
+          # with the repository attributes before checking the committed blobs.
+          mkdir -p "$RUNNER_TEMP/source-tar" "$RUNNER_TEMP/source-zip"
+          tar -xzf "$source.tar.gz" -C "$RUNNER_TEMP/source-tar"
+          unzip -q "$source.zip" -d "$RUNNER_TEMP/source-zip"
+          ziproot="$RUNNER_TEMP/source-zip/tongji-course-report-latex"
+          diff -qr "$RUNNER_TEMP/source-tar" "$ziproot"
+          git ls-files -z | while IFS= read -r -d '' file; do
+            test "$(git rev-parse "HEAD:$file")" = "$(git hash-object --path="$file" "$ziproot/$file")"
+          done
+          for file in main.tex style/tongjithesis.cls style/tongjithesis.cfg figures/tongji.pdf bib/note.bib LICENSE; do
+            test -s "$ziproot/$file"
+          done
 
       - name: Upload package artifacts
         uses: actions/upload-artifact@v4
@@ -683,6 +600,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.PACKAGE_VERSION }}
+          target_commitish: ${{ github.sha }}
           name: "Tongji Course Report v${{ env.PACKAGE_VERSION }}"
           body: |
             ## General Tongji University Course Report v${{ env.PACKAGE_VERSION }}
