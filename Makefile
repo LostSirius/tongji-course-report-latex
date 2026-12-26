@@ -7,21 +7,11 @@
 # Basename of thesis
 THESIS = main
 
-# LaTeX engines options
-ENGINES = -xelatex -lualatex
-ENGINE ?= -xelatex  # Default engine to XeLaTeX
-
-# Check for required programs
-REQUIRED_PROGRAMS := latexmk
-$(foreach prog,$(REQUIRED_PROGRAMS),\
-    $(if $(shell which $(prog)),,$(error "$(prog) not found in PATH")))
-
-# Check if engine is valid
-ifneq ($(filter all pvc, $(MAKECMDGOALS)), )
-    ifeq ($(filter $(ENGINES), $(ENGINE)), )
-        $(info Error: Expected $$ENGINE in {$(ENGINES)}, Got "$(ENGINE)")
-        $(info Setting default $$ENGINE to "-xelatex")
-        ENGINE = -xelatex
+# Accept exactly one supported engine, including for the implicit default goal.
+ENGINE ?= -xelatex
+ifneq ($(strip $(ENGINE)),-xelatex)
+    ifneq ($(strip $(ENGINE)),-lualatex)
+        $(error Choose ENGINE=-xelatex or ENGINE=-lualatex)
     endif
 endif
 
@@ -46,25 +36,12 @@ LATEXMK_OPT_PVC = $(LATEXMK_OPT) -pvc
 # OS Detection
 ###################
 
-# Detect OS and set commands accordingly
 ifdef SystemRoot
-    # Windows
-    RM = del /Q
-    RMDIR = rmdir /S /Q
-    MKDIR = mkdir
-    OPEN = start
+    OPEN = start ""
+else ifeq ($(shell uname),Darwin)
+    OPEN = open
 else
-    # Unix-like systems (Linux, macOS)
-    RM = rm -f
-    RMDIR = rm -rf
-    MKDIR = mkdir -p
-    ifeq ($(shell uname),Darwin)
-        # macOS
-        OPEN = open
-    else
-        # Linux and others
-        OPEN = xdg-open
-    endif
+    OPEN = xdg-open
 endif
 
 ###################
@@ -91,27 +68,21 @@ view: $(THESIS).pdf
 	@echo "Opening $(THESIS).pdf..."
 	$(OPEN) $<
 
-# Word count
+# TeXcount's WORD field excludes section headings, captions and equations.
 wordcount: $(THESIS).tex
-	@echo "Counting words in $(THESIS).tex..."
-	@command -v texcount >/dev/null 2>&1 || { echo "Error: texcount not found in PATH"; exit 1; }
-	@if grep -v ^% $< | grep -q '\\documentclass\[[^\[]*english'; then \
-		texcount $< -inc -char-only | awk '/total/ {getline; print "英文字符数 (Latin characters)\t:",$$4}'; \
-	else \
-		texcount $< -inc -ch-only   | awk '/total/ {getline; print "纯中文字数 (Chinese characters)\t:",$$4}'; \
-	fi
-	@texcount $< -inc -chinese | awk '/total/ {getline; print "总字数 (Total characters)\t:",$$4}'
+	@texcount -inc -total -ch-only -template="{ERRORS?INCOMPLETE - check TeXcount messages|Chinese characters in text: {WORD}?ERRORS}\n" "$<"
+	@texcount -inc -total -chinese -template="{ERRORS?INCOMPLETE - check TeXcount messages|Chinese characters + words in text: {WORD}?ERRORS}\n" "$<"
 
 # Clean auxiliary files
 clean:
 	@echo "Cleaning auxiliary files..."
-	-@latexmk -c -bibtex -silent $(THESIS).tex 2> /dev/null
+	@latexmk -c -bibtex -silent $(THESIS).tex
 	@echo "Clean complete."
 
 # Clean all generated files
 cleanall:
 	@echo "Cleaning all generated files..."
-	-@latexmk -C -bibtex -silent $(THESIS).tex 2> /dev/null
+	@latexmk -C -bibtex -silent $(THESIS).tex
 	@echo "Clean complete."
 
 # Help target
@@ -120,7 +91,7 @@ help:
 	@echo "  all       - Build PDF (default)"
 	@echo "  pvc       - Preview continuously"
 	@echo "  view      - Open PDF"
-	@echo "  wordcount - Count words in Chinese and English"
+	@echo "  wordcount - Estimate Han characters and mixed text size"
 	@echo "  clean     - Remove auxiliary files"
 	@echo "  cleanall  - Remove all generated files"
 	@echo "  help      - Show this help message"

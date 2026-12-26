@@ -82,13 +82,7 @@ Supported metadata keys include `report-type`, `title`, `subtitle`, `title-en`, 
 ## Class Options and Fonts
 
 ```tex
-\documentclass[
-  oneside,
-  fullwidthstop=false,
-  fontset=fandol,
-  times=false,
-  minted=false,
-]{tongjithesis}
+\documentclass[oneside,fullwidthstop=false,fontset=fandol,times=false,minted=false]{tongjithesis}
 ```
 
 Use `twoside` for two-sided output. `fontset=fandol` is recommended for Overleaf, Linux, and cross-platform collaboration; Windows and macOS users may choose `fontset=windows` or `fontset=mac`. Set `times=true` only when Times New Roman is installed. Keep `minted=false` unless Pygments highlighting is required.
@@ -127,6 +121,15 @@ Linux / macOS:
 ```bash
 make
 ```
+
+**Estimate text length.** Run TeXcount from the project root. The first count covers Han characters. The second counts each Han character and each other word as one unit. Both follow `\input` and exclude headings, captions and displayed equations. Ordinary text on the cover, in the abstract and in appendices may be counted. Check the course requirements and any custom macros before relying on the estimate.
+
+| Task | Windows PowerShell | Linux / macOS |
+| --- | --- | --- |
+| Build with LuaLaTeX | `.\make.bat all -lualatex` | `make ENGINE=-lualatex` |
+| Estimate text length | `.\make.bat wordcount` | `make wordcount` |
+
+If the result is `INCOMPLETE`, check included files and keep `\documentclass[...]{tongjithesis}` on one line so TeXcount can parse it.
 
 You can also build with LaTeX Workshop using `Recipe: latexmk (xelatex)`.
 

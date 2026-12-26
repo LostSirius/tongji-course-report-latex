@@ -109,13 +109,7 @@
 在 `main.tex` 的 `\documentclass` 中配置：
 
 ```tex
-\documentclass[
-  oneside,              % 单面排版；双面打印可改为 twoside
-  fullwidthstop=false,  % true：将中文句号“。”替换为全角点“．”
-  fontset=fandol,       % 跨平台默认字体集
-  times=false,          % true：西文字体使用系统 Times New Roman
-  minted=false,         % true：启用 Pygments 代码高亮
-]{tongjithesis}
+\documentclass[oneside,fullwidthstop=false,fontset=fandol,times=false,minted=false]{tongjithesis}
 ```
 
 - `oneside` / `twoside`：控制单双面排版。
@@ -186,6 +180,15 @@ Linux / macOS：
 ```bash
 make
 ```
+
+**估算正文字数**。在项目根目录运行下面的命令。TeXcount 会跟随 `\input`，第一行只计汉字，第二行把每个汉字和每个外文单词各计为一项。章节标题、图表题注和独立公式不计入。封面、摘要和附录中的普通文本也可能计入。自定义命令会影响统计，定稿请核对课程要求。
+
+| 操作 | Windows PowerShell | Linux / macOS |
+| --- | --- | --- |
+| 改用 LuaLaTeX | `.\make.bat all -lualatex` | `make ENGINE=-lualatex` |
+| 估算正文字数 | `.\make.bat wordcount` | `make wordcount` |
+
+若出现 `INCOMPLETE`，请先核对被引用的文件是否存在，并将 `\documentclass[...]{tongjithesis}` 放在同一行，便于 TeXcount 识别。
 
 也可以在 VS Code / Cursor 的 LaTeX Workshop 中打开项目根目录，选择 `Recipe: latexmk (xelatex)`。
 
