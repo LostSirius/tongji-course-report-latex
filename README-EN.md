@@ -30,6 +30,14 @@ Select a page to enlarge it. XeLaTeX generated these previews from the sample re
 > [!IMPORTANT]
 > Follow your instructor's and school's requirements. Once you add personal information, keep your report and build artifacts out of public repositories.
 
+### Choosing a cover
+
+The example on `main` uses the new bilingual cover. Set `cover-style=classic` for the [original monochrome layout](figures/preview-classic.png). Existing documents without this option retain the classic layout. [v2.1.0](https://github.com/LostSirius/tongji-course-report-latex/releases/tag/v2.1.0) is unchanged.
+
+To keep personal details out of tracked sources, create `sections/cover.local.tex` with overrides such as `\tongjisetup{cover-style=modern,title={My report},title-en={},author={My name}}`. Clear `title-en` if you do not need the English title. Git ignores this file. Check the PDF author metadata and the content of manually shared archives separately.
+
+After compiling and before cleaning, run `python tools/check_build.py` to check missing glyphs, unresolved references, duplicate link targets and layout overflows above 1 pt. Add `--example` to check front matter and Biber entries for the bundled example. Only this check requires Python 3.9+.
+
 ## Features
 
 - Generic Tongji-style cover, headers, and footers without a binding gutter.
@@ -54,7 +62,9 @@ Edit `sections/frontcover.tex`:
 
 ```tex
 \tongjisetup{
-  report-type = {Tongji University Course Report},
+  cover-style = modern,
+  title-en    = {},
+  report-type = {Course Report},
   title       = {Report Title},
   subtitle    = {},
   school      = {School or College},

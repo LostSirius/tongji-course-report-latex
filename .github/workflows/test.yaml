@@ -121,6 +121,8 @@ jobs:
       - name: Compile LaTeX document
         run: |
           make ENGINE=-${{ matrix.compiler }} all
+          python3 tools/check_build.py
+          python3 -m unittest discover -s tests
           mv main.pdf linux-${{ matrix.compiler }}.pdf
 
       - name: Check compile
@@ -156,6 +158,7 @@ jobs:
       - name: Compile LaTeX document
         run: |
           make ENGINE=-${{ matrix.compiler }} all
+          python3 tools/check_build.py
           mv main.pdf macos-${{ matrix.compiler }}.pdf
 
       - name: Check compile
@@ -190,6 +193,8 @@ jobs:
       - name: Compile LaTeX document
         run: |
           .\make.bat thesis -${{ matrix.compiler }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/check_build.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Move-Item main.pdf windows-${{ matrix.compiler }}.pdf
 

@@ -30,6 +30,27 @@
 > [!IMPORTANT]
 > 提交前请以任课教师、课程大纲和所在学院的最新要求为准。填写个人信息后，请勿将作业或编译产物推送到公开仓库。
 
+### 选择封面和填写个人信息
+
+[当前源码](https://github.com/LostSirius/tongji-course-report-latex/archive/refs/heads/main.zip)的示例使用蓝色双语封面。`cover-style=classic` 可切回[原黑白表格式](figures/preview-classic.png)。已有项目不指定样式时仍用经典版。[v2.1.0](https://github.com/LostSirius/tongji-course-report-latex/releases/tag/v2.1.0) 保持原样。
+
+可以只在本机新建 `sections/cover.local.tex`，覆盖 [frontcover.tex](sections/frontcover.tex) 的任意字段。文件内容示例如下。
+
+```tex
+\tongjisetup{
+  cover-style = modern,
+  report-type = {实验报告},
+  title       = {实验题目},
+  title-en    = {},
+  author      = {姓名},
+  student-id  = {学号}
+}
+```
+
+此文件已列入 Git 忽略规则。手工打包、上传 Overleaf、分享 PDF 时仍需检查姓名、学号和 PDF 作者信息。没有英文题目时请把 `title-en` 清空，以免保留示例。
+
+**编译后检查**　在清理辅助文件前运行 `python tools/check_build.py`，可检查缺字、未解析的引用、重复跳转目标与超过 1 pt 的排版溢出。加上 `--example` 可核对随附示例的封面、摘要、目录页数与 Biber 文献。脚本仅需 Python 3.9+，普通编译无需 Python。
+
 ## 主要特性
 
 - 同济大学风格的通用封面和页眉页脚，正文版心左右居中且不含装订线。
@@ -66,6 +87,8 @@
 
 ```tex
 \tongjisetup{
+  cover-style = modern,
+  title-en    = {},
   report-type = {同济大学课程论文},
   title       = {报告题目},
   subtitle    = {},
