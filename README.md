@@ -17,7 +17,14 @@
 ## 快速开始
 
 1. **保留完整目录。** 将源码 ZIP 上传到 Overleaf，或解压后在本地打开项目根目录。主文件是 [`main.tex`](main.tex)。
-2. **编译默认示例。** Overleaf 选择 XeLaTeX。本地安装 TeX Live 后，在项目根目录执行 `latexmk -xelatex main.tex`。打开 `main.pdf`，确认目录有页码、参考文献有条目、正文引用没有 `??`。
+2. **编译示例。** Overleaf 选择 XeLaTeX。本地安装 TeX Live 后，在项目根目录运行以下命令。
+
+   ```bash
+   latexmk -xelatex main.tex
+   ```
+
+   打开 `main.pdf`，确认目录有页码、参考文献有条目，正文引用没有显示为 `??`。
+
 3. **换成自己的内容。** 先填写[封面信息](sections/frontcover.tex)和[摘要](sections/00_abstract.tex)，再从[第一节](sections/01_intro.tex)开始写。课程要求较短时，可在 `main.tex` 中删减相应的 `\input` 行。
 
 | 封面 | 流程图与公式 | 三线表与并排子图 |

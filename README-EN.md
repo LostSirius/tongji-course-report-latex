@@ -17,7 +17,14 @@
 ## Quick Start
 
 1. **Keep the project together.** Upload the source ZIP to Overleaf or extract it locally. Use [`main.tex`](main.tex) as the main document.
-2. **Build the example first.** Choose XeLaTeX in Overleaf. With TeX Live installed locally, run `latexmk -xelatex main.tex` from the project root. Open `main.pdf` and check the table of contents, bibliography and cross-references for missing entries or `??` markers.
+2. **Build the example first.** In Overleaf, select XeLaTeX and compile. With TeX Live installed locally, run this command from the project root.
+
+   ```bash
+   latexmk -xelatex main.tex
+   ```
+
+   Open `main.pdf` and check that the table of contents has page numbers, the bibliography has entries and no references appear as `??`.
+
 3. **Write your report.** Edit the [cover](sections/frontcover.tex) and [abstract](sections/00_abstract.tex), then start with the [introduction](sections/01_intro.tex). For shorter reports, remove the corresponding `\input` lines in `main.tex`.
 
 | Cover | Flowchart and equations | Table and subfigures |
