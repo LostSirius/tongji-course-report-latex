@@ -123,6 +123,7 @@ jobs:
           make ENGINE=-${{ matrix.compiler }} all
           python3 tools/check_build.py
           python3 -m unittest discover -s tests
+          latexmk -${{ matrix.compiler }} -halt-on-error -interaction=nonstopmode tests/cover.tex
           mv main.pdf linux-${{ matrix.compiler }}.pdf
 
       - name: Check compile

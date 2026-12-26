@@ -18,7 +18,7 @@
 1. Fork 并克隆当前仓库。
 2. 从默认分支创建功能分支。
 3. 修改代码，并同步更新 README、示例或 `docs/CHANGELOG.md`。
-4. 至少使用 XeLaTeX 完整编译 `main.tex`。
+4. 至少使用 XeLaTeX 完整编译 `main.tex`。涉及封面时，在项目根目录运行 `latexmk -xelatex -halt-on-error tests/cover.tex`，确认每个示例都保持单页，并对照[原封面样张](../figures/preview-cover.png)核对版式。
 5. 确认示例不含真实个人信息、未授权字体或受限课程资料。
 6. 提交 Pull Request，说明动机、影响范围、验证方式及兼容性变化。
 

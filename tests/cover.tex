@@ -1,0 +1,32 @@
+% Compile from the repository root. Use fixtures independent of cover.local.tex.
+\documentclass[oneside,fontset=fandol,times=false,minted=false]{tongjithesis}
+\begin{document}
+\newcount\coverrows
+\let\originalcoverrow\tongjicoverrow
+\renewcommand{\tongjicoverrow}[2]{%
+  \global\advance\coverrows by 1\relax
+  \originalcoverrow{#1}{#2}%
+}
+\newcommand{\checkcover}[1]{%
+  \coverrows=0
+  \edef\nextcoverpage{\the\numexpr\value{page}+1\relax}%
+  \MakeCover
+  \clearpage
+  \ifnum\value{page}=\nextcoverpage\relax\else
+    \errmessage{Each course report cover must fit on one page}%
+  \fi
+  \ifnum\coverrows=#1\relax\else
+    \errmessage{Expected #1 rows in the cover table, got \the\coverrows}%
+  \fi
+}
+
+\tongjisetup{
+  title={报告题目},school={学院或学部},major={专业名称},course={课程名称},
+  author={姓名},student-id={学号},instructor={课程教师},date={2026 年 12 月 25 日}
+}
+\checkcover{8}
+\tongjisetup{department={城市规划系},semester={秋季学期},class={一班}}
+\checkcover{11}
+\tongjisetup{subtitle={课程调研报告},title={面向城市交通规划的多源数据融合与公共交通网络运行效率综合评价研究}}
+\checkcover{12}
+\end{document}

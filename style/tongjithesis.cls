@@ -626,15 +626,14 @@
 	\reportdate{#1年#2月#3日}%
 }
 
-% Existing documents keep the classic cover unless they explicitly opt in.
-\newif\iftongjimodern
 % 统一的键值配置接口；旧版逐条设置命令继续可用。
 \pgfkeys{
 	/tongji/report/.is family,
 	/tongji/report,
+	% Accept earlier cover settings without switching away from the original layout.
 	cover-style/.is choice,
-	cover-style/classic/.code={\tongjimodernfalse},
-	cover-style/modern/.code={\tongjimoderntrue},
+	cover-style/classic/.code={},
+	cover-style/modern/.code={\ClassInfo{tongjithesis}{Using the original course report cover}},
 	university/.code={\university{#1}},
 	university-en/.code={\universityeng{#1}},
 	logo-path/.code={\logopath{#1}},
@@ -720,20 +719,13 @@
 		pdftitle={\tongjithesistitle},
 		pdfauthor={\tongjiauthor},
 	}
-	\iftongjimodern
-		\tongjimoderncover
-	\else
-		\tongjiclassiccover
-	\fi
-}
-
-\newcommand{\tongjiclassiccover}{%
 	\tongjisetcoverrulewidth
 	% 正文上边距大于下边距。这里少留一段，使封面内容在纸面上上下留白相等。
 	\vspace*{\fill}%
 	\vspace*{-\dimexpr1in+\topmargin+\headheight+\headsep
 		-(\paperheight-\textheight-1in-\topmargin-\headheight-\headsep)\relax}%
-	\vspace*{38.4pt}%
+	% 只给封面增加可用高度。上下的 \fill 平分余量，原来的居中位置和行距不变。
+	\enlargethispage{38.4pt}%
 	\begin{center}
 		\includegraphics[height=1.42cm]{\tongjilogopath}\par
 		\vspace{0.95em}
@@ -766,57 +758,6 @@
 
 	\end{center}
 	\vspace*{\fill}%
-}
-
-% The cover uses the existing logo and fonts. Its colours and spacing stay local.
-\definecolor{tongjiink}{HTML}{102E4B}
-\definecolor{tongjiblue}{HTML}{175F97}
-\newcommand{\tongjimodernrow}[2]{%
-  \ifdefempty{#2}{}{%
-    \noindent
-    \parbox[t]{0.22\linewidth}{\zihao{-4}\strut{\heiti\zihao{5}\color{tongjiblue}#1}}%
-    \parbox[t]{0.78\linewidth}{\raggedright\zihao{-4}\strut #2\strut}\par
-    \vskip 2.3mm
-    {\color{tongjiink!23}\hrule height 0.4pt}%
-    \vskip 2.4mm
-  }%
-}
-
-\newcommand{\tongjimoderncover}{%
-  \begingroup
-    \setlength{\parindent}{0pt}%
-    \setlength{\parskip}{0pt}%
-    \setstretch{1.12}%
-    \color{tongjiink}%
-    \vspace*{-12mm}%
-    \noindent\includegraphics[height=12mm]{\tongjilogopath}%
-    \hfill{\sffamily\zihao{5}\color{tongjiblue}\tongjitrackupper{\tongjiuniversityeng}}\par
-    \vskip 5mm
-    \noindent{\color{tongjiblue}\rule{0.17\linewidth}{2pt}}%
-    {\color{tongjiink!25}\rule{0.83\linewidth}{0.65pt}}\par
-    \vskip 12mm plus 2fill
-    {\raggedright
-      {\heiti\zihao{4}\color{tongjiblue}\tongjireporttype\par}%
-      \vskip 4mm
-      {\heiti\zihao{1}\tongjithesistitle\par}%
-      \ifdefempty{\tongjithesissubtitle}{}{\vskip 2mm{\heiti\zihao{3}\tongjithesissubtitle\par}}%
-      \ifdefempty{\tongjithesistitleeng}{}{\vskip 3mm{\sffamily\zihao{-4}\tongjithesistitleeng\par}}%
-      \ifdefempty{\tongjithesissubtitleeng}{}{{\sffamily\zihao{5}\tongjithesissubtitleeng\par}}%
-    }%
-    \vskip 10mm plus 3fill
-    \tongjimodernrow{课程}{\tongjicourse}%
-    \tongjimodernrow{学期}{\tongjisemester}%
-    \tongjimodernrow{学院}{\tongjischool}%
-    \tongjimodernrow{系所}{\tongjidepartment}%
-    \tongjimodernrow{专业}{\tongjimajor}%
-    \tongjimodernrow{班级}{\tongjiclass}%
-    \tongjimodernrow{学生姓名}{\tongjiauthor}%
-    \tongjimodernrow{学号}{\tongjiauthornumber}%
-    \tongjimodernrow{课程教师}{\tongjithesisadvisor}%
-    \vskip 5mm plus 1fill
-    {\raggedleft\heiti\zihao{-4}\tongjireportdate\par}%
-    \vskip 2mm
-  \endgroup
 }
 
 % 设置中文摘要页

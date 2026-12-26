@@ -30,14 +30,6 @@ Select a page to enlarge it. XeLaTeX generated these previews from the sample re
 > [!IMPORTANT]
 > Follow your instructor's and school's requirements. Once you add personal information, keep your report and build artifacts out of public repositories.
 
-### Choosing a cover
-
-The example on `main` uses the new bilingual cover. Set `cover-style=classic` for the [original monochrome layout](figures/preview-classic.png). Existing documents without this option retain the classic layout. [v2.1.0](https://github.com/LostSirius/tongji-course-report-latex/releases/tag/v2.1.0) is unchanged.
-
-To keep personal details out of tracked sources, create `sections/cover.local.tex` with overrides such as `\tongjisetup{cover-style=modern,title={My report},title-en={},author={My name}}`. Clear `title-en` if you do not need the English title. Git ignores this file. Check the PDF author metadata and the content of manually shared archives separately.
-
-After compiling and before cleaning, run `python tools/check_build.py` to check missing glyphs, unresolved references, duplicate link targets and layout overflows above 1 pt. Add `--example` to check front matter and Biber entries for the bundled example. Only this check requires Python 3.9+.
-
 ## Features
 
 - Generic Tongji-style cover, headers, and footers without a binding gutter.
@@ -58,12 +50,10 @@ After compiling and before cleaning, run `python tools/check_build.py` to check 
 
 ## Example Configuration
 
-Edit `sections/frontcover.tex`:
+The cover uses the original monochrome table. Replace the values in [sections/frontcover.tex](sections/frontcover.tex) and keep `\MakeCover` at the end of the file. Leave the subtitle, department, semester or class empty to hide the corresponding row.
 
 ```tex
 \tongjisetup{
-  cover-style = modern,
-  title-en    = {},
   report-type = {Course Report},
   title       = {Report Title},
   subtitle    = {},
@@ -80,14 +70,14 @@ Edit `sections/frontcover.tex`:
 }
 ```
 
-Then:
+To keep personal details out of tracked files, create `sections/cover.local.tex` with only the fields you want to override. For example, use `\tongjisetup{title={My report},author={My name},student-id={Student ID}}`. Local values take precedence. Git ignores this file. Check manually shared archives and PDF author metadata for personal details.
 
 1. Write the abstract and keywords in [`sections/00_abstract.tex`](sections/00_abstract.tex).
 2. Fill [`sections/01_intro.tex`](sections/01_intro.tex) through [`sections/07_conclusion.tex`](sections/07_conclusion.tex).
 3. Add references to [`bib/note.bib`](bib/note.bib). The default workflow in `main.tex` uses `biblatex + biber`.
 4. Put supplementary material in [`sections/appendix.tex`](sections/appendix.tex).
 
-Supported metadata keys include `report-type`, `title`, `subtitle`, `title-en`, `subtitle-en`, `school`, `department`, `major`, `course`, `semester`, `class`, `student-id`, `author`, `instructor`, `date`, and `logo-path`. Legacy commands from version 1.x remain available.
+Supported metadata keys include `report-type`, `title`, `subtitle`, `title-en`, `subtitle-en`, `school`, `department`, `major`, `course`, `semester`, `class`, `student-id`, `author`, `instructor`, `date`, and `logo-path`. The English title fields are retained for compatibility and do not appear on the cover. Legacy commands from version 1.x remain available.
 
 ## Class Options and Fonts
 
@@ -132,7 +122,13 @@ Linux / macOS:
 make
 ```
 
-**Estimate text length.** Run TeXcount from the project root. The first count covers Han characters. The second counts each Han character and each other word as one unit. Both follow `\input` and exclude headings, captions and displayed equations. Ordinary text on the cover, in the abstract and in appendices may be counted. Check the course requirements and any custom macros before relying on the estimate.
+**Check the build**
+
+After compiling and before cleaning, run `python tools/check_build.py` to check for missing glyphs, unresolved references, duplicate link targets and layout overflows above 1 pt. When checking the bundled example, add `--example` to verify the front matter and Biber entries. Only the optional check requires Python 3.9+.
+
+**Estimate text length**
+
+Run TeXcount from the project root. The first count covers Han characters. The second counts each Han character and each other word as one unit. Both follow `\input` and exclude headings, captions and displayed equations. Ordinary text on the cover, in the abstract and in appendices may be counted. Check the course requirements and any custom macros before relying on the estimate.
 
 | Task | Windows PowerShell | Linux / macOS |
 | --- | --- | --- |

@@ -18,7 +18,7 @@
 
 1. **保留完整目录。** 将源码 ZIP 上传到 Overleaf，或解压后在本地打开项目根目录。主文件是 [`main.tex`](main.tex)。
 2. **编译默认示例。** Overleaf 选择 XeLaTeX。本地安装 TeX Live 后，在项目根目录执行 `latexmk -xelatex main.tex`。打开 `main.pdf`，确认目录有页码、参考文献有条目、正文引用没有 `??`。
-3. **换成自己的内容。** 先改[封面信息](sections/frontcover.tex)和[摘要](sections/00_abstract.tex)，再从[第一节](sections/01_intro.tex)开始写。课程要求较短时，可在 `main.tex` 中删减相应的 `\input` 行。
+3. **换成自己的内容。** 先填写[封面信息](sections/frontcover.tex)和[摘要](sections/00_abstract.tex)，再从[第一节](sections/01_intro.tex)开始写。课程要求较短时，可在 `main.tex` 中删减相应的 `\input` 行。
 
 | 封面 | 流程图与公式 | 三线表与并排子图 |
 | :---: | :---: | :---: |
@@ -29,27 +29,6 @@
 
 > [!IMPORTANT]
 > 提交前请以任课教师、课程大纲和所在学院的最新要求为准。填写个人信息后，请勿将作业或编译产物推送到公开仓库。
-
-### 选择封面和填写个人信息
-
-[当前源码](https://github.com/LostSirius/tongji-course-report-latex/archive/refs/heads/main.zip)的示例使用蓝色双语封面。`cover-style=classic` 可切回[原黑白表格式](figures/preview-classic.png)。已有项目不指定样式时仍用经典版。[v2.1.0](https://github.com/LostSirius/tongji-course-report-latex/releases/tag/v2.1.0) 保持原样。
-
-可以只在本机新建 `sections/cover.local.tex`，覆盖 [frontcover.tex](sections/frontcover.tex) 的任意字段。文件内容示例如下。
-
-```tex
-\tongjisetup{
-  cover-style = modern,
-  report-type = {实验报告},
-  title       = {实验题目},
-  title-en    = {},
-  author      = {姓名},
-  student-id  = {学号}
-}
-```
-
-此文件已列入 Git 忽略规则。手工打包、上传 Overleaf、分享 PDF 时仍需检查姓名、学号和 PDF 作者信息。没有英文题目时请把 `title-en` 清空，以免保留示例。
-
-**编译后检查**　在清理辅助文件前运行 `python tools/check_build.py`，可检查缺字、未解析的引用、重复跳转目标与超过 1 pt 的排版溢出。加上 `--example` 可核对随附示例的封面、摘要、目录页数与 Biber 文献。脚本仅需 Python 3.9+，普通编译无需 Python。
 
 ## 主要特性
 
@@ -83,12 +62,10 @@
 
 ## 填写示例
 
-在 `sections/frontcover.tex` 中填写封面：
+在 [sections/frontcover.tex](sections/frontcover.tex) 中替换字段值，保留文件末尾的 `\MakeCover`。留空的副标题、系所、学期和班级会自动隐藏。
 
 ```tex
 \tongjisetup{
-  cover-style = modern,
-  title-en    = {},
   report-type = {同济大学课程论文},
   title       = {报告题目},
   subtitle    = {},
@@ -112,11 +89,23 @@
 
 ## 封面配置
 
+封面沿用原有的黑白表格。修改 [sections/frontcover.tex](sections/frontcover.tex) 即可填写各栏。若希望把个人信息留在本机，也可新建 `sections/cover.local.tex`，只写需要覆盖的字段。
+
+```tex
+\tongjisetup{
+  title      = {报告题目},
+  author     = {姓名},
+  student-id = {学号}
+}
+```
+
+本地文件中的同名字段优先。Git 默认忽略这个文件，手工打包、上传 Overleaf 或分享 PDF 时仍需检查姓名、学号和 PDF 作者信息。
+
 `\tongjisetup` 支持以下键：
 
 - `report-type`：报告类型，如“课程论文”“实验报告”“课程设计报告”。
 - `title`、`subtitle`：中文标题与可选副标题。
-- `title-en`、`subtitle-en`：英文标题与可选副标题。
+- `title-en`、`subtitle-en`：为兼容旧文档保留的英文题目字段，封面不显示这两项。
 - `school`、`department`：学院/学部与可选系所。
 - `major`、`course`：专业与课程名称。
 - `semester`、`class`：可选学期与班级。
@@ -204,7 +193,13 @@ Linux / macOS：
 make
 ```
 
-**估算正文字数**。在项目根目录运行下面的命令。TeXcount 会跟随 `\input`，第一行只计汉字，第二行把每个汉字和每个外文单词各计为一项。章节标题、图表题注和独立公式不计入。封面、摘要和附录中的普通文本也可能计入。自定义命令会影响统计，定稿请核对课程要求。
+**检查编译结果**
+
+编译后、清理辅助文件前运行 `python tools/check_build.py`，可检查缺字、未解析的引用、重复跳转目标和超过 1 pt 的排版溢出。检查随附示例时，可加上 `--example` 核对封面、摘要、目录页数和 Biber 文献。检查脚本需要 Python 3.9+，普通编译无需 Python。
+
+**估算正文字数**
+
+在项目根目录运行下面的命令。TeXcount 会跟随 `\input`，第一行只计汉字，第二行把每个汉字和每个外文单词各计为一项。章节标题、图表题注和独立公式不计入。封面、摘要和附录中的普通文本也可能计入。自定义命令会影响统计，定稿请核对课程要求。
 
 | 操作 | Windows PowerShell | Linux / macOS |
 | --- | --- | --- |
